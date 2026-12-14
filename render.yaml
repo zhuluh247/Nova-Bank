@@ -1,0 +1,33 @@
+# Render Blueprint — Nova Bank
+# Deploys a Node web service + free PostgreSQL database.
+# In Render: New → Blueprint → pick this repository.
+
+services:
+  - type: web
+    name: nova-bank
+    runtime: node
+    plan: free
+    healthCheckPath: /api/health
+    buildCommand: npm ci && npx prisma generate && npx prisma db push --skip-generate && npm run build && npm run db:seed
+    startCommand: npm run start
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: nova-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: OTP_DEMO_CODE
+        value: "245424"
+      - key: NEXT_PUBLIC_OTP_DEMO_CODE
+        value: "245424"
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+
+databases:
+  - name: nova-db
+    plan: free
+    databaseName: nova
+    user: nova

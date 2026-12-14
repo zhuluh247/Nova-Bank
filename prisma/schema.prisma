@@ -1,0 +1,245 @@
+// Nova Bank — Prisma schema
+// PostgreSQL for production (Render). All money values are stored as Int cents.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+  runtime  = "nodejs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        String     @id @default(cuid())
+  email     String     @unique
+  password  String
+  firstName String
+  lastName  String
+  phone     String?
+  street    String?
+  city      String?
+  state     String?
+  zip       String?
+  kycStatus KycStatus  @default(PENDING)
+  role      Role       @default(USER)
+  status    UserStatus @default(ACTIVE)
+  createdAt DateTime   @default(now())
+
+  accounts          Account[]
+  cards             Card[]
+  notifications     Notification[]
+  loans             Loan[]
+  transfersSent     Transfer[]       @relation("SentTransfers")
+  transfersReceived Transfer[]       @relation("ReceivedTransfers")
+  supportMessages   SupportMessage[]
+
+  @@index([email])
+}
+
+model Account {
+  id            String        @id @default(cuid())
+  userId        String
+  type          AccountType
+  accountNumber String        @unique
+  routingNumber String
+  balance       Int           @default(0)
+  status        AccountStatus @default(ACTIVE)
+  createdAt     DateTime      @default(now())
+
+  user         User          @relation(fields: [userId], references: [id])
+  transactions Transaction[]
+  cards        Card[]
+
+  @@index([userId])
+}
+
+model Transaction {
+  id           String    @id @default(cuid())
+  accountId    String
+  type         TxnType
+  category     Category
+  amount       Int
+  balanceAfter Int
+  description  String
+  reference    String    @unique
+  status       TxnStatus @default(COMPLETED)
+  createdAt    DateTime  @default(now())
+
+  account Account @relation(fields: [accountId], references: [id])
+
+  @@index([accountId, createdAt])
+}
+
+model Transfer {
+  id            String    @id @default(cuid())
+  fromUserId    String
+  toUserId      String
+  fromAccountId String
+  toAccountId   String
+  amount        Int
+  memo          String?
+  status        TxnStatus @default(COMPLETED)
+  createdAt     DateTime  @default(now())
+
+  fromUser User @relation("SentTransfers", fields: [fromUserId], references: [id])
+  toUser   User @relation("ReceivedTransfers", fields: [toUserId], references: [id])
+
+  @@index([fromUserId])
+  @@index([toUserId])
+}
+
+model Card {
+  id         String     @id @default(cuid())
+  userId     String
+  accountId  String
+  number     String
+  last4      String
+  brand      CardBrand  @default(VISA)
+  holder     String
+  expMonth   Int
+  expYear    Int
+  cvv        String
+  status     CardStatus @default(ACTIVE)
+  dailyLimit Int        @default(250000)
+  createdAt  DateTime   @default(now())
+
+  user    User    @relation(fields: [userId], references: [id])
+  account Account @relation(fields: [accountId], references: [id])
+
+  @@index([userId])
+}
+
+model Loan {
+  id             String     @id @default(cuid())
+  userId         String
+  amount         Int
+  termMonths     Int
+  purpose        String
+  status         LoanStatus @default(PENDING)
+  aprBps         Int?
+  monthlyPayment Int?
+  decidedAt      DateTime?
+  decidedByName  String?
+  createdAt      DateTime   @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+}
+
+model Notification {
+  id        String           @id @default(cuid())
+  userId    String
+  type      NotificationType @default(SYSTEM)
+  title     String
+  body      String
+  read      Boolean          @default(false)
+  createdAt DateTime         @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId, createdAt])
+}
+
+model SupportMessage {
+  id        String       @id @default(cuid())
+  userId    String?
+  name      String
+  email     String
+  topic     String
+  message   String
+  status    TicketStatus @default(OPEN)
+  createdAt DateTime     @default(now())
+
+  user User? @relation(fields: [userId], references: [id])
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum KycStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+enum UserStatus {
+  ACTIVE
+  FROZEN
+}
+
+enum AccountType {
+  CHECKING
+  SAVINGS
+}
+
+enum AccountStatus {
+  ACTIVE
+  FROZEN
+}
+
+enum TxnType {
+  CREDIT
+  DEBIT
+}
+
+enum TxnStatus {
+  COMPLETED
+  PENDING
+  FAILED
+}
+
+enum Category {
+  PAYROLL
+  GROCERIES
+  DINING
+  TRANSPORT
+  SHOPPING
+  BILLS
+  ENTERTAINMENT
+  HEALTH
+  TRAVEL
+  TRANSFER
+  P2P
+  DEPOSIT
+  WITHDRAWAL
+  INTEREST
+  FEE
+  REFUND
+  LOAN
+  ADJUSTMENT
+}
+
+enum CardBrand {
+  VISA
+  MASTERCARD
+}
+
+enum CardStatus {
+  ACTIVE
+  FROZEN
+}
+
+enum LoanStatus {
+  PENDING
+  APPROVED
+  DECLINED
+}
+
+enum NotificationType {
+  TRANSACTION
+  TRANSFER
+  CARD
+  LOAN
+  ACCOUNT
+  SYSTEM
+}
+
+enum TicketStatus {
+  OPEN
+  RESOLVED
+}
