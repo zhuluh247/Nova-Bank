@@ -114,7 +114,8 @@ npm run typecheck   # strict TS check
    - *New → PostgreSQL* (free tier works; note the **Internal Database URL**).
    - *New → Web Service* from your repo:
      - **Runtime:** Node
-     - **Build:** `npm ci && npx prisma generate && npx prisma db push --skip-generate && npm run build && npm run db:seed`
+     - **Build:** `npm ci && npx prisma generate && npm run build`
+     - **Post Deploy Command:** `npx prisma db push && npm run db:seed`
      - **Start:** `npm run start`
      - **Health check path:** `/api/health`
      - **Env vars:**
@@ -124,9 +125,14 @@ npm run typecheck   # strict TS check
        - `NEXT_PUBLIC_OTP_DEMO_CODE` = `245424`
        - `NODE_VERSION` = `22`
 
-The seed is **idempotent** — it skips if the admin account already exists, so it is safe
-in the build command on every deploy. Free-tier Postgres databases expire after 30 days
-on Render; upgrade the database plan (or attach a disk) to keep data long-term.
+Do **not** set `NODE_ENV` manually — Render already sets it (`production`) for the
+running process, and setting it yourself makes `npm ci` skip devDependencies
+(`prisma`, `tsx`, `tailwind`), which breaks the build and post-deploy commands.
+
+The schema push and seed run as a **post-deploy command** (after the build, before
+the new instance serves traffic). Both are **idempotent** — safe on every deploy.
+Free-tier Postgres databases expire after 30 days on Render; upgrade the database
+plan (or attach a disk) to keep data long-term.
 
 > Production HTTPS: session cookies switch to `secure` automatically when
 > `NODE_ENV=production`, which Render sets for you.

@@ -8,7 +8,10 @@ services:
     runtime: node
     plan: free
     healthCheckPath: /api/health
-    buildCommand: npm ci && npx prisma generate && npx prisma db push --skip-generate && npm run build && npm run db:seed
+    # The build must not need a database — DATABASE_URL only exists at runtime.
+    buildCommand: npm ci && npx prisma generate && npm run build
+    # Schema sync + seed run after each deploy (both are idempotent).
+    postDeployCommand: npx prisma db push && npm run db:seed
     startCommand: npm run start
     envVars:
       - key: DATABASE_URL
@@ -23,8 +26,9 @@ services:
         value: "245424"
       - key: NODE_VERSION
         value: "22"
-      - key: NODE_ENV
-        value: production
+      # NOTE: do not set NODE_ENV here — Render sets it automatically for the
+      # running process, and setting it during build makes npm skip
+      # devDependencies (prisma CLI, tsx, tailwind).
 
 databases:
   - name: nova-db
