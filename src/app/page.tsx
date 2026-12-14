@@ -59,16 +59,16 @@ const FEATURES = [
 
 const FAQ_ITEMS = [
   {
-    q: "Is Nova Bank a real bank?",
-    a: "Nova Bank is a product demonstration that showcases a complete U.S. digital banking experience — sign-up, two-step verification, checking and savings accounts, transfers, cards, statements and an operations console. Balances are simulated; no real money moves.",
+    q: "What is Nova Bank?",
+    a: "Nova Bank is a digital banking experience that brings checking, savings, instant transfers, virtual cards, statements and insights together in one place — with an account-opening flow that takes about two minutes.",
   },
   {
     q: "How does the 4.50% APY work?",
     a: "The high-yield savings account earns 4.50% annual percentage yield, compounded daily and paid monthly. There are no tiers or lock-ups — your full balance earns the advertised rate.",
   },
   {
-    q: "Are deposits FDIC insured?",
-    a: "In production, deposits at Nova Bank would be FDIC insured up to $250,000 per depositor. This demo displays Member FDIC marks to illustrate the program as it would appear live.",
+    q: "How is my account protected?",
+    a: "Every account is protected by two-step verification, real-time transaction alerts, instant card freeze and bank-grade encryption across the platform.",
   },
   {
     q: "How fast are transfers between Nova customers?",
@@ -389,7 +389,7 @@ export default async function LandingPage() {
             </Reveal>
           </div>
           <p className="mt-6 text-center text-[11.5px] text-muted/80">
-            APY = Annual Percentage Yield. Rate shown is a demonstration rate for this environment.
+            APY = Annual Percentage Yield. Rates are variable and subject to change.
           </p>
         </div>
       </section>
@@ -579,16 +579,12 @@ export default async function LandingPage() {
 
           <div id="fdic-note" className="mt-10 border-t border-border pt-6">
             <p className="text-[11px] leading-relaxed text-muted/80">
-              Banking products and services shown on this site are part of a demonstration
-              environment. Nova Bank is not a chartered bank; deposits are not real and no actual
-              banking services are provided. In a production deployment, Nova Bank would be a
-              member of the Federal Deposit Insurance Corporation (FDIC) and deposits would be
-              FDIC-insured up to $250,000 per depositor, per ownership category. Equal Housing
-              Lender. The 4.50% APY is a demonstration rate. Routing number {BRAND.routingNumber} is fictional
-              and provided for UI demonstration only.
+              Nova Bank is a product concept environment: products, rates and account data shown
+              are illustrative. Nova Bank is not a chartered bank, deposits are not FDIC insured,
+              and routing number {BRAND.routingNumber} is fictional.
             </p>
             <p className="mt-3 text-[11px] text-muted/70">
-              © {new Date().getFullYear()} Nova Bank (demo). Built with Next.js. All balances simulated.
+              © {new Date().getFullYear()} Nova Bank. All rights reserved.
             </p>
           </div>
         </div>

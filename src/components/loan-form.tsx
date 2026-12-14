@@ -104,8 +104,8 @@ export function LoanForm() {
         <HandCoins className="h-4 w-4" /> Submit application
       </Button>
       <p className="text-[11.5px] leading-relaxed text-muted">
-        By applying you acknowledge this is a demonstration product. Rates in this environment
-        start around 6.99% APR and are set at approval time by the operations team.
+        By applying, you authorize Nova Bank to review your application and verify the information
+        provided. APR starts around 6.99% and is set at approval by the credit team.
       </p>
     </form>
   );

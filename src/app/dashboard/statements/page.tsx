@@ -178,7 +178,7 @@ export default async function StatementsPage({ searchParams }: { searchParams: P
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-6 py-4">
           <Badge tone="cyan">Member FDIC</Badge>
           <p className="max-w-lg text-[10.5px] leading-relaxed text-muted">
-            Statement reflects simulated activity in the Nova Bank demonstration environment.
+            Statement reflects account activity for the period shown.
             Questions? Contact support at {BRAND.supportEmail} or {BRAND.supportPhone}.
           </p>
         </div>

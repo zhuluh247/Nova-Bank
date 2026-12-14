@@ -53,8 +53,7 @@ export function AuthShell({
 
         <div className="relative z-10">
           <p className="text-[11.5px] leading-relaxed text-slate-500">
-            Member FDIC. Equal Housing Lender. Nova Bank is a demonstration product — accounts,
-            balances and cards shown in this environment are simulated.
+            Member FDIC. Equal Housing Lender. Nova Bank — banking built around your life.
           </p>
         </div>
       </aside>

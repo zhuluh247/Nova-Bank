@@ -162,7 +162,7 @@ export function CardControls({ card }: { card: CardView }) {
       </div>
       <p className="text-[11.5px] leading-relaxed text-muted">
         Virtual card for {card.accountLabel ?? "your account"} — usable anywhere cards are accepted online. Freezing
-        takes effect immediately in this demo.
+        takes effect immediately.
       </p>
     </div>
   );

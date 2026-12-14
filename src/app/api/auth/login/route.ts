@@ -1,11 +1,11 @@
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
-import { ok, fail, readJson } from "@/lib/api";
+import { ok, fail, readJson, safe } from "@/lib/api";
 import { setOtpPending } from "@/lib/session";
 
 type Body = { email?: string; password?: string };
 
-export async function POST(req: Request) {
+async function handler(req: Request): Promise<Response> {
   const body = await readJson<Body>(req);
   if (!body) return fail("Invalid request");
 
@@ -26,4 +26,8 @@ export async function POST(req: Request) {
 
   await setOtpPending(user.id);
   return ok({ ok: true, next: "/verify" });
+}
+
+export async function POST(req: Request) {
+  return safe(() => handler(req));
 }

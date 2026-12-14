@@ -206,7 +206,7 @@ export function IssueCardButton({
             </div>
           </div>
           <p className="rounded-xl border border-border bg-surface-2/50 px-4 py-3 text-[12.5px] leading-relaxed text-muted">
-            A Luhn-valid demo Visa number, expiry (4 years) and CVV are generated automatically.
+            A Luhn-valid Visa number, expiry (4 years) and CVV are generated automatically.
             The customer is notified instantly and can reveal details from their Cards page.
           </p>
           <Button type="submit" className="w-full" loading={busy} disabled={!accountId}>

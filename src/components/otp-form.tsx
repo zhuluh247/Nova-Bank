@@ -5,8 +5,6 @@ import { useRouter } from "next/navigation";
 import { Button, Alert } from "@/components/ui";
 import { cn } from "@/lib/utils";
 
-const CODE = process.env.NEXT_PUBLIC_OTP_DEMO_CODE || "245424";
-
 export function OtpForm({ firstName }: { firstName?: string }) {
   const router = useRouter();
   const [digits, setDigits] = useState<string[]>(Array(6).fill(""));
@@ -142,10 +140,6 @@ export function OtpForm({ firstName }: { firstName?: string }) {
       <div className="mt-5 space-y-2 text-center">
         <p className="text-[13px] text-muted">
           Code expires in <span className="font-semibold text-text tabular-nums">{mmss}</span>
-        </p>
-        <p className="inline-flex items-center gap-2 rounded-full border border-dashed border-border bg-surface-2/60 px-4 py-1.5 text-[12px] text-muted">
-          Demo mode — your verification code is{" "}
-          <span className="font-mono font-bold tracking-widest text-accent">{CODE}</span>
         </p>
       </div>
     </div>

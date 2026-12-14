@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
-import { ok, fail, readJson } from "@/lib/api";
+import { ok, fail, readJson, safe } from "@/lib/api";
 import { setOtpPending } from "@/lib/session";
 import { generateUniqueAccountNumber } from "@/lib/ledger";
 import { WELCOME_BONUS_CENTS, BRAND } from "@/lib/constants";
@@ -15,7 +15,7 @@ type Body = {
   password?: string;
 };
 
-export async function POST(req: Request) {
+async function handler(req: Request): Promise<Response> {
   const body = await readJson<Body>(req);
   if (!body) return fail("Invalid request");
 
@@ -90,4 +90,8 @@ export async function POST(req: Request) {
 
   await setOtpPending(user.id);
   return ok({ ok: true });
+}
+
+export async function POST(req: Request) {
+  return safe(() => handler(req));
 }

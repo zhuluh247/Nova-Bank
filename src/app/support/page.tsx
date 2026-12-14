@@ -10,16 +10,16 @@ export const metadata = { title: "Support — Nova Bank" };
 
 const FAQ_ITEMS = [
   {
-    q: "Is Nova Bank a real bank?",
-    a: "Nova Bank is a product demonstration built to showcase a modern U.S. digital banking experience. Balances, transfers and cards in this environment are simulated end-to-end — no real money moves.",
+    q: "What is Nova Bank?",
+    a: "Nova Bank is a digital banking experience that brings checking, savings, instant transfers, virtual cards, statements and insights together in one place.",
   },
   {
     q: "How does the 4.50% APY savings work?",
-    a: "In a full production build, the high-yield savings account accrues interest daily and pays monthly. In this demo you'll see simulated interest credits posted to savings accounts each month.",
+    a: "The high-yield savings account accrues interest daily, and interest credits post to savings accounts once a month. There are no tiers or minimums — your full balance earns the advertised rate.",
   },
   {
-    q: "Are my funds FDIC insured?",
-    a: "Real Nova Bank deposits would be FDIC insured up to $250,000 per depositor. This demo displays the Member FDIC program marks to illustrate how the branding and disclosures would appear in production.",
+    q: "How is my account protected?",
+    a: "Every sign-in is protected by two-step verification, balances are encrypted in transit and at rest, cards can be frozen instantly, and you receive real-time alerts for account activity.",
   },
   {
     q: "How fast are P2P transfers?",
@@ -121,8 +121,8 @@ export default async function SupportPage() {
         <div className="mt-10 flex flex-wrap items-center justify-center gap-6 border-t border-border pt-8 text-center">
           <FdicBadge className="text-muted" />
           <p className="max-w-2xl text-left text-[11.5px] leading-relaxed text-muted/80">
-            Nova Bank is a demonstration product. {BRAND.name}, {BRAND.website} — all balances,
-            transactions and cards shown in this environment are simulated for demo purposes only.
+            Nova Bank is a product concept environment — figures shown are illustrative and
+            deposits are not FDIC insured. {BRAND.name}, {BRAND.website}.
           </p>
         </div>
       </main>

@@ -178,9 +178,10 @@ export function RegisterForm() {
             className="mt-0.5 h-4 w-4 rounded border-border accent-cyan-600"
           />
           <span>
-            I understand Nova Bank is a <span className="font-semibold text-text">product demonstration</span>, that
-            balances are simulated, and I accept the demo account terms. New accounts receive a
-            $150.00 simulated welcome deposit.
+            I agree to the Nova Bank <span className="font-semibold text-text">Deposit Account
+            Agreement</span>, <span className="font-semibold text-text">Terms of Service</span> and{" "}
+            <span className="font-semibold text-text">Privacy Policy</span>, and confirm the information
+            provided is accurate. New accounts receive a $150.00 welcome deposit.
           </span>
         </label>
 

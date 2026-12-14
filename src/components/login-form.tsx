@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Eye, EyeOff, Sparkles } from "lucide-react";
+import { Eye, EyeOff } from "lucide-react";
 import { Button, Input, Label, Alert } from "@/components/ui";
 
 export function LoginForm() {
@@ -35,11 +35,6 @@ export function LoginForm() {
     } finally {
       setLoading(false);
     }
-  }
-
-  function fillDemo() {
-    setEmail("demo@novabank.com");
-    setPassword("Demo@2024!");
   }
 
   return (
@@ -92,15 +87,6 @@ export function LoginForm() {
         </Button>
       </form>
 
-      <button
-        type="button"
-        onClick={fillDemo}
-        className="mt-3 flex w-full items-center justify-center gap-2 rounded-full border border-dashed border-border px-4 py-2.5 text-[13px] font-medium text-muted transition-colors hover:border-accent hover:text-accent"
-      >
-        <Sparkles className="h-4 w-4" />
-        Use demo customer credentials
-      </button>
-
       <p className="mt-6 text-center text-[13.5px] text-muted">
         New to Nova?{" "}
         <Link href="/register" className="font-semibold text-accent hover:underline">
@@ -112,11 +98,6 @@ export function LoginForm() {
         <Link href="/support" className="underline hover:text-text">
           Contact support
         </Link>
-      </p>
-
-      <p className="mt-8 rounded-xl border border-border bg-surface-2/60 px-3.5 py-2.5 text-[11.5px] leading-relaxed text-muted">
-        Demo environment — sign-in is protected by a simulated 2-step verification with a fixed
-        demo code. Administrator access: <span className="font-semibold text-text">admin@novabank.com / Admin@2024!</span>
       </p>
     </div>
   );

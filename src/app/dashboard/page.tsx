@@ -237,7 +237,7 @@ export default async function DashboardPage() {
             </div>
             <p className="flex items-start gap-2 text-[11.5px] leading-relaxed text-muted">
               <Wallet className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-              Funds arrive up to two days early with early direct deposit. Demo data — routing number is fictional.
+              Funds arrive up to two days early with early direct deposit.
             </p>
           </div>
         </Card>
