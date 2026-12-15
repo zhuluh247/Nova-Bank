@@ -19,7 +19,7 @@ const grotesk = Space_Grotesk({
 export const metadata: Metadata = {
   title: "Nova Bank — Banking at light speed",
   description:
-    "Nova Bank is a next-generation U.S. digital bank: no-fee checking, 4.50% APY high-yield savings, instant P2P transfers and smart insights. FDIC insured up to $250,000.",
+    "Nova Bank is a next-generation U.S. digital bank: no-fee checking, 4.50% APY high-yield savings, instant P2P transfers, domestic wires and smart insights.",
 };
 
 export default function RootLayout({

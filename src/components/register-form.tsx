@@ -181,7 +181,7 @@ export function RegisterForm() {
             I agree to the Nova Bank <span className="font-semibold text-text">Deposit Account
             Agreement</span>, <span className="font-semibold text-text">Terms of Service</span> and{" "}
             <span className="font-semibold text-text">Privacy Policy</span>, and confirm the information
-            provided is accurate. New accounts receive a $150.00 welcome deposit.
+            provided is accurate.
           </span>
         </label>
 

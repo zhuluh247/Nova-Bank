@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowRight, Banknote, FileText, LayoutDashboard, Send, TrendingDown, TrendingUp, Wallet } from "lucide-react";
+import { ArrowRight, FileText, LayoutDashboard, Send, ShieldCheck, TrendingDown, TrendingUp, Wallet } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { getSessionUser } from "@/lib/session";
 import { BRAND } from "@/lib/constants";
@@ -112,7 +112,7 @@ export default async function DashboardPage() {
           </p>
         </div>
         <Badge tone="cyan" className="gap-1.5">
-          <Banknote className="h-3.5 w-3.5" /> Member FDIC
+          <ShieldCheck className="h-3.5 w-3.5" /> Secure account
         </Badge>
       </div>
 

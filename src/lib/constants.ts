@@ -4,14 +4,12 @@ export const BRAND = {
   name: "Nova Bank",
   tagline: "Banking at light speed.",
   supportPhone: "1-833-NOVA-BNK (1-833-668-2265)",
-  supportEmail: "support@novabank.example",
+  supportEmail: "support@novabank.us",
   routingNumber: "084106768",
   savingsApy: "4.50%",
-  fdicLimit: "$250,000",
-  website: "novabank.example",
+  website: "novabank.us",
 };
 
-export const WELCOME_BONUS_CENTS = 15_000; // $150.00
 export const MAX_TXN_CENTS = 100_000_000; // $1,000,000.00 cap per movement
 
 export const CARD_DAILY_LIMIT_DEFAULT_CENTS = 250_000; // $2,500.00
@@ -34,6 +32,7 @@ export const CATEGORY_META: Record<string, CategoryMeta> = {
   TRAVEL: { label: "Travel", color: "#3B82F6" },
   TRANSFER: { label: "Transfer", color: "#6366F1" },
   P2P: { label: "P2P Transfer", color: "#22D3EE" },
+  WIRE: { label: "Wire Transfer", color: "#0EA5E9" },
   DEPOSIT: { label: "Deposit", color: "#22C55E" },
   WITHDRAWAL: { label: "Withdrawal", color: "#A855F7" },
   INTEREST: { label: "Interest", color: "#4ADE80" },
@@ -56,6 +55,7 @@ export const SPEND_CATEGORIES = [
   "HEALTH",
   "TRAVEL",
   "WITHDRAWAL",
+  "WIRE",
   "FEE",
 ];
 

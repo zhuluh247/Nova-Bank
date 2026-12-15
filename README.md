@@ -19,9 +19,10 @@ admin operations console.
 
 ### Customer dashboard (`/dashboard`)
 - Overview: animated total balance, month income/spend deltas, checking + savings cards, direct-deposit details (routing + account), 6-month income-vs-spend chart, recent activity
-- **Checking + Savings** accounts per user (auto-created at sign-up with a $150 welcome deposit)
+- **Checking + Savings** accounts per user (auto-created at sign-up)
 - Transactions: filters (account / type / category / search), running balances, pagination
 - **P2P transfers** (Zelle-style): recipient lookup by email, memos, instant posting, receipts, notification to both parties
+- **Wire transfers** (`/dashboard/wire`): domestic wires to any U.S. account — gated behind a password + OTP re-verification (15-minute window), posts a WIRE ledger entry, issues a receipt and notification
 - **Insights**: monthly income/spending bars, spending-by-category donut, savings rate, top merchants
 - **Statements**: monthly statement per account with opening/closing balances + print/save-as-PDF
 - **Cards**: virtual Visa cards with reveal details, copy number, instant freeze/unfreeze
@@ -52,20 +53,20 @@ admin operations console.
 | Icons      | lucide-react |
 | Money      | Integer **cents** end-to-end (no floats), atomic `$transaction` ledger |
 
-## Demo accounts
+## Accounts
 
-Seeded automatically (idempotent) by `npm run db:seed`:
+Seeded automatically (idempotent) by `npm run db:seed` — legacy seed users are removed and
+the customer below is created with a full ledger if missing:
 
-| Role      | Email                | Password      |
-|-----------|----------------------|---------------|
-| Admin     | `admin@novabank.com` | `Admin@2024!` |
-| Customer  | `demo@novabank.com`  | `Demo@2024!`  |
-| Customer  | `alex@novabank.com`  | `Demo@2024!`  |
-| Customer  | `sam@novabank.com`   | `Demo@2024!`  |
+| Role      | Email                  | Password      |
+|-----------|------------------------|---------------|
+| Admin     | `admin@novabank.com`   | `Admin@2024!` |
+| Customer  | `hillgina74@gmail.com` | `Donald@123`  |
 
-Demo customer **Ava Thompson** has ~5 months of history (payroll, rent, groceries, P2P,
-interest, travel…), a virtual Visa card and rich notifications. **Sam** has a pending loan
-and pending KYC so you can exercise the admin flows. Sign-in OTP is always **`245424`**.
+Customer **Donald Beckham** (phone +1 216 262-4001) holds $450,000.00 in checking and
+$700,000.00 in savings with ~6 months of history — payroll, consulting and wire income,
+mortgage, lease, utilities, insurance, card payments, bills, groceries, dining, travel,
+ATM withdrawals and transfers to savings. Sign-in OTP is always **`245424`**.
 
 ---
 

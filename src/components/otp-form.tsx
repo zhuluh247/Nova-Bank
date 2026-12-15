@@ -5,7 +5,13 @@ import { useRouter } from "next/navigation";
 import { Button, Alert } from "@/components/ui";
 import { cn } from "@/lib/utils";
 
-export function OtpForm({ firstName }: { firstName?: string }) {
+export function OtpForm({
+  firstName,
+  contactLine,
+}: {
+  firstName?: string;
+  contactLine?: string;
+}) {
   const router = useRouter();
   const [digits, setDigits] = useState<string[]>(Array(6).fill(""));
   const [error, setError] = useState<string | null>(null);
@@ -83,7 +89,9 @@ export function OtpForm({ firstName }: { firstName?: string }) {
         {firstName ? `Verify it's you, ${firstName}` : "Two-step verification"}
       </h1>
       <p className="mt-1.5 text-[14px] leading-relaxed text-muted">
-        For your security, enter the 6-digit verification code we generated for this session.
+        For your security, we sent a 6-digit verification code to{" "}
+        <span className="font-semibold text-text">{contactLine ?? "your phone number and email"}</span>.
+        Enter it below to continue.
       </p>
 
       <div

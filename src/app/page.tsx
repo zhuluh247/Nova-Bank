@@ -80,7 +80,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "How do I open an account?",
-    a: "Tap 'Open your account', provide your details, choose a strong password and verify the 6-digit code. You'll get a checking account, a savings account and a $150 welcome deposit in about two minutes.",
+    a: "Tap 'Open your account', provide your details, choose a strong password and verify the 6-digit code sent to your phone and email. You'll get a checking account and a savings account in about two minutes.",
   },
 ];
 
@@ -237,8 +237,8 @@ export default async function LandingPage() {
             </h1>
             <p className="mt-5 max-w-lg text-[16px] leading-relaxed text-muted sm:text-[17px]">
               No-fee everyday checking, high-yield savings at {BRAND.savingsApy} APY, instant
-              person-to-person payments and virtual cards — wrapped in an experience that feels
-              effortless. FDIC insured up to {BRAND.fdicLimit}.
+              person-to-person payments, virtual cards and domestic wires — wrapped in an
+              experience that feels effortless.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
@@ -279,7 +279,7 @@ export default async function LandingPage() {
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-10 gap-y-4 px-4 py-5 sm:px-6">
           {(
             [
-              [ShieldCheck, `FDIC insured up to ${BRAND.fdicLimit}`],
+              [ShieldCheck, "Real-time fraud monitoring"],
               [Lock, "256-bit AES encryption"],
               [Zap, "Instant transfers, 24/7"],
               [Landmark, "U.S.-based support"],
@@ -326,7 +326,7 @@ export default async function LandingPage() {
               Two accounts. <span className="text-gradient">Zero fees.</span>
             </h2>
             <p className="mt-4 text-[15px] text-muted">
-              Every Nova customer gets both — plus a $150 welcome deposit to get started.
+              Every Nova customer gets both — no minimums, no monthly fees.
             </p>
           </Reveal>
           <div className="mt-12 grid gap-5 lg:grid-cols-2">
@@ -372,7 +372,7 @@ export default async function LandingPage() {
                     "Interest compounded daily, paid monthly",
                     "No lock-ups — withdraw anytime",
                     "Automatic round-up savings",
-                    "FDIC insured to $250,000 per depositor",
+                    "Bank-grade security on every deposit",
                   ].map((li) => (
                     <li key={li} className="flex items-start gap-2.5 text-[13.5px] text-muted">
                       <span className="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-500">
@@ -515,7 +515,7 @@ export default async function LandingPage() {
               Open your Nova account in minutes.
             </h2>
             <p className="relative mx-auto mt-3 max-w-xl text-[15px] text-white/85">
-              Checking, savings and a $150 welcome deposit — with two-step verification from day one.
+              Checking and savings — with two-step verification from day one.
             </p>
             <div className="relative mt-8 flex flex-wrap items-center justify-center gap-3">
               <Link
@@ -577,12 +577,7 @@ export default async function LandingPage() {
             ))}
           </div>
 
-          <div id="fdic-note" className="mt-10 border-t border-border pt-6">
-            <p className="text-[11px] leading-relaxed text-muted/80">
-              Nova Bank is a product concept environment: products, rates and account data shown
-              are illustrative. Nova Bank is not a chartered bank, deposits are not FDIC insured,
-              and routing number {BRAND.routingNumber} is fictional.
-            </p>
+          <div id="footer-legal" className="mt-10 border-t border-border pt-6">
             <p className="mt-3 text-[11px] text-muted/70">
               © {new Date().getFullYear()} Nova Bank. All rights reserved.
             </p>

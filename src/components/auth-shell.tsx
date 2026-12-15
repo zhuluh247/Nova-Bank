@@ -35,13 +35,13 @@ export function AuthShell({
           </h2>
           <p className="mt-4 text-[15px] leading-relaxed text-slate-400">
             No-fee everyday checking, 4.50% APY high-yield savings, instant P2P payments and
-            insights that actually make sense — all FDIC insured up to $250,000.
+            insights that actually make sense — all in one secure app.
           </p>
           <div className="mt-8 grid grid-cols-3 gap-3">
             {[
               ["4.50%", "Savings APY"],
               ["$0", "Monthly fees"],
-              ["$250K", "FDIC insured"],
+              ["24/7", "Fraud monitoring"],
             ].map(([v, l]) => (
               <div key={l} className="rounded-xl border border-white/10 bg-white/5 px-3 py-3 backdrop-blur-sm">
                 <p className="font-display text-lg font-bold text-white">{v}</p>
@@ -53,7 +53,7 @@ export function AuthShell({
 
         <div className="relative z-10">
           <p className="text-[11.5px] leading-relaxed text-slate-500">
-            Member FDIC. Equal Housing Lender. Nova Bank — banking built around your life.
+            Nova Bank — banking built around your life.
           </p>
         </div>
       </aside>

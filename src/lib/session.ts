@@ -9,9 +9,11 @@ const secret = new TextEncoder().encode(
 
 export const SESSION_COOKIE = "nova_session";
 export const OTP_COOKIE = "nova_otp";
+export const WIRE_COOKIE = "nova_wire";
 
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 days
 const OTP_TTL_SECONDS = 60 * 10; // 10 minutes
+const WIRE_TTL_SECONDS = 60 * 15; // 15 minutes — re-verification window for wire transfers
 
 const cookieBase = {
   httpOnly: true,
@@ -68,6 +70,22 @@ export async function clearOtp() {
 
 export async function getOtpPendingUserId(): Promise<string | null> {
   return readToken(OTP_COOKIE, "otp");
+}
+
+/** Grants a short-lived authorization to use the wire transfer page. */
+export async function setWireVerified(userId: string) {
+  const token = await signToken(userId, WIRE_TTL_SECONDS, "wire");
+  const store = await cookies();
+  store.set(WIRE_COOKIE, token, { ...cookieBase, maxAge: WIRE_TTL_SECONDS });
+}
+
+export async function clearWireVerified() {
+  const store = await cookies();
+  store.delete(WIRE_COOKIE);
+}
+
+export async function getWireVerifiedUserId(): Promise<string | null> {
+  return readToken(WIRE_COOKIE, "wire");
 }
 
 /**

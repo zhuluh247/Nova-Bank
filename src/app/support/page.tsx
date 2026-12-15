@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Phone, Mail, MessageSquareText, ShieldCheck, Clock } from "lucide-react";
 import { Faq } from "@/components/faq";
 import { SupportForm } from "@/components/support-form";
-import { FdicBadge } from "@/components/logo";
 import { BRAND } from "@/lib/constants";
 import { getSessionUser } from "@/lib/session";
 
@@ -119,10 +118,9 @@ export default async function SupportPage() {
         </div>
 
         <div className="mt-10 flex flex-wrap items-center justify-center gap-6 border-t border-border pt-8 text-center">
-          <FdicBadge className="text-muted" />
           <p className="max-w-2xl text-left text-[11.5px] leading-relaxed text-muted/80">
-            Nova Bank is a product concept environment — figures shown are illustrative and
-            deposits are not FDIC insured. {BRAND.name}, {BRAND.website}.
+            {BRAND.name} — {BRAND.website}. Need help? Email {BRAND.supportEmail} or call
+            {" "}{BRAND.supportPhone}.
           </p>
         </div>
       </main>

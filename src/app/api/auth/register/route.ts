@@ -4,8 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { ok, fail, readJson, safe } from "@/lib/api";
 import { setOtpPending } from "@/lib/session";
 import { generateUniqueAccountNumber } from "@/lib/ledger";
-import { WELCOME_BONUS_CENTS, BRAND } from "@/lib/constants";
-import { postTransaction } from "@/lib/ledger";
+import { BRAND } from "@/lib/constants";
 
 type Body = {
   firstName?: string;
@@ -60,15 +59,7 @@ async function handler(req: Request): Promise<Response> {
     await tx.account.create({
       data: { userId: user.id, type: "SAVINGS", accountNumber: savingsNumber, routingNumber: routing, balance: 0 },
     });
-    if (WELCOME_BONUS_CENTS > 0) {
-      await postTransaction(tx, {
-        accountId: checking.id,
-        type: "CREDIT",
-        amountCents: WELCOME_BONUS_CENTS,
-        category: "DEPOSIT",
-        description: "Welcome bonus — thanks for joining Nova Bank",
-      });
-    }
+    void checking;
   });
 
   await prisma.notification.createMany({
@@ -77,7 +68,7 @@ async function handler(req: Request): Promise<Response> {
         userId: user.id,
         type: "ACCOUNT",
         title: "Welcome to Nova Bank",
-        body: `Your accounts are open and your $${(WELCOME_BONUS_CENTS / 100).toFixed(2)} welcome bonus has landed in checking. Explore your dashboard to get started.`,
+        body: "Your Everyday Checking and High-Yield Savings accounts are open and ready to use. Explore your dashboard to get started.",
       },
       {
         userId: user.id,

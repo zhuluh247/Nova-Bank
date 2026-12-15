@@ -10,6 +10,7 @@ import {
   Gavel,
   HandCoins,
   Home,
+  Landmark,
   LayoutDashboard,
   LifeBuoy,
   LogOut,
@@ -20,7 +21,7 @@ import {
   Users,
   X,
 } from "lucide-react";
-import { Logo, FdicBadge, NovaMark } from "./logo";
+import { Logo, NovaMark } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
 import { NotificationBell } from "./notification-bell";
 import { Avatar } from "./ui";
@@ -38,6 +39,7 @@ const USER_NAV = [
   { href: "/dashboard", label: "Overview", icon: Home },
   { href: "/dashboard/transactions", label: "Transactions", icon: Receipt },
   { href: "/dashboard/transfer", label: "Send money", icon: Send },
+  { href: "/dashboard/wire", label: "Wire transfer", icon: Landmark },
   { href: "/dashboard/insights", label: "Insights", icon: LayoutDashboard },
   { href: "/dashboard/statements", label: "Statements", icon: FileText },
   { href: "/dashboard/cards", label: "Cards", icon: CreditCard },
@@ -100,7 +102,6 @@ function SidebarFooter({ onNavigate }: { onNavigate?: () => void }) {
       >
         <LifeBuoy className="h-[17px] w-[17px]" /> Support
       </Link>
-      <FdicBadge className="text-muted" />
     </div>
   );
 }
